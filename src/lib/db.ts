@@ -86,10 +86,19 @@ export function getDatabase(): InstanceType<typeof Database> {
   }
 
   const rawDbPath = process.env.DATABASE_URL ?? path.join('data', 'portfolio.db')
-  const effectiveDbPath =
+  let effectiveDbPath =
     typeof rawDbPath === 'string' && rawDbPath.trim() !== ''
       ? rawDbPath
       : path.join('data', 'portfolio.db')
+
+  // Vercel serverless FS is read-only except /tmp — remap relative SQLite paths.
+  if (
+    process.env.VERCEL === '1' &&
+    effectiveDbPath !== ':memory:' &&
+    !path.isAbsolute(effectiveDbPath)
+  ) {
+    effectiveDbPath = path.join('/tmp', path.basename(effectiveDbPath) || 'portfolio.db')
+  }
 
   // SQLite treats `:memory:` as a special name for an in-memory database.
   // Do not resolve it to an absolute path or create parent directories.
