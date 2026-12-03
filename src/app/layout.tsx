@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Figtree, Syne } from 'next/font/google'
+import { Figtree, Newsreader } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
-import AnimatedBackground from '@/components/ui/AnimatedBackground'
 import Navbar from '@/components/ui/Navbar'
 import ThemeProvider from '@/components/ui/ThemeProvider'
 import BackgroundMusic from '@/components/ui/BackgroundMusic'
@@ -14,7 +13,7 @@ const figtree = Figtree({
   variable: '--font-body',
 })
 
-const syne = Syne({
+const newsreader = Newsreader({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-display',
@@ -37,8 +36,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#e8eef2' },
-    { media: '(prefers-color-scheme: dark)', color: '#06120c' },
+    { media: '(prefers-color-scheme: light)', color: '#ece8e1' },
+    { media: '(prefers-color-scheme: dark)', color: '#070b0d' },
   ],
 }
 
@@ -65,12 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${figtree.variable} ${syne.variable} font-sans antialiased relative min-h-screen pt-[4.5rem] sm:pt-24`}
+        className={`${figtree.variable} ${newsreader.variable} font-sans antialiased relative min-h-screen pt-[4.5rem] sm:pt-24`}
       >
         <ThemeProvider>
           <div id="site-bg" aria-hidden="true" />
           <div className="site-atmosphere" aria-hidden="true" />
-          <AnimatedBackground />
           <Navbar />
           {children}
           <BackgroundMusic />

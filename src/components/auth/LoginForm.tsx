@@ -21,6 +21,7 @@ export default function LoginForm() {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: formData.get('email'),
           password: formData.get('password'),
@@ -42,24 +43,33 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
-      <GlassCard className="w-full max-w-md animate-slide-up">
-        <h1 className="text-2xl font-bold text-gradient mb-6">Login do Admin</h1>
+    <div className="min-h-[calc(100dvh-6rem)] flex items-center justify-center px-4 sm:px-6 py-12">
+      <GlassCard className="w-full max-w-md">
+        <p className="section-label mb-3">Admin</p>
+        <h1 className="font-display text-3xl font-semibold text-theme-primary mb-2">Entrar</h1>
+        <p className="text-sm text-theme-muted mb-6">Acesso ao painel de projetos e aparência.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
             <label htmlFor="email" className="text-sm text-theme-secondary">
               Email
             </label>
-            <Input id="email" name="email" type="email" placeholder="Email" required />
+            <Input id="email" name="email" type="email" autoComplete="username" placeholder="Email" required />
           </div>
           <div className="space-y-1">
             <label htmlFor="password" className="text-sm text-theme-secondary">
               Senha
             </label>
-            <Input id="password" name="password" type="password" placeholder="Senha" required />
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Senha"
+              required
+            />
           </div>
           {error && <p className="text-red-500 text-sm">{error}</p>}
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full min-h-11" disabled={loading}>
             {loading ? 'Entrando...' : 'Entrar'}
           </Button>
         </form>

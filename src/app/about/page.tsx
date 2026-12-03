@@ -60,27 +60,21 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen px-4 sm:px-6 py-10 sm:py-14 max-w-5xl mx-auto">
       <section className="mb-10 sm:mb-14 max-w-3xl">
-        <p className="section-label mb-3 animate-fade-in text-on-bg">Perfil</p>
-        <h1 className="font-display text-[clamp(2.2rem,6vw,3.75rem)] font-bold leading-[1.05] mb-4 sm:mb-5 animate-slide-up text-on-bg">
+        <p className="section-label mb-3 text-on-bg">Perfil</p>
+        <h1 className="font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-[1.05] mb-4 sm:mb-5 text-on-bg">
           <span className="text-gradient">liy.dev</span>
         </h1>
-        <p
-          className="font-display text-xl sm:text-2xl text-theme-primary leading-snug mb-4 animate-slide-up text-on-bg"
-          style={{ animationDelay: '60ms' }}
-        >
+        <p className="font-display text-xl sm:text-2xl text-theme-primary leading-snug mb-4 text-on-bg">
           Desenvolvedor de sistemas — linguagens, UI nativa e engines.
         </p>
-        <p
-          className="text-theme-secondary text-base sm:text-lg leading-relaxed animate-slide-up text-on-bg max-w-2xl"
-          style={{ animationDelay: '120ms' }}
-        >
+        <p className="text-theme-secondary text-base sm:text-lg leading-relaxed text-on-bg max-w-2xl">
           Foco em software que controla a máquina de verdade: toolchains, toolkits sem browser e
           runtimes de jogo. Cada projeto cobre a pilha inteira — da sintaxe ao frame na tela.
         </p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.85fr] gap-4 sm:gap-6 mb-8 sm:mb-10">
-        <GlassCard className="animate-slide-up">
+        <GlassCard>
           <h2 className="font-display text-xl font-semibold mb-4 text-theme-primary">Como trabalho</h2>
           <p className="text-theme-secondary leading-relaxed mb-4">
             Prefiro abstrações finas e ownership claro. Se algo precisa ser rápido, previsível e
@@ -92,15 +86,11 @@ export default function AboutPage() {
           </p>
         </GlassCard>
 
-        <GlassCard
-          className="animate-slide-up flex flex-col justify-center"
-          style={{ animationDelay: '80ms' }}
-        >
+        <GlassCard className="flex flex-col justify-center">
           <div
-            className="relative w-20 h-20 mb-4 rounded-2xl overflow-hidden flex items-center justify-center text-3xl font-display font-bold text-white"
+            className="relative w-20 h-20 mb-4 rounded-xl overflow-hidden flex items-center justify-center text-3xl font-display font-semibold text-white"
             style={{
-              background:
-                'linear-gradient(145deg, color-mix(in srgb, var(--accent-blue) 85%, #0f172a), color-mix(in srgb, var(--accent-purple) 75%, #0f172a))',
+              background: 'color-mix(in srgb, var(--accent-blue) 75%, #0a1210)',
             }}
           >
             L
@@ -119,12 +109,8 @@ export default function AboutPage() {
           Forças
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {strengths.map((item, index) => (
-            <GlassCard
-              key={item.title}
-              className="animate-slide-up"
-              style={{ animationDelay: `${index * 70}ms` }}
-            >
+          {strengths.map((item) => (
+            <GlassCard key={item.title}>
               <h3 className="font-display text-base font-semibold mb-2 text-theme-primary">
                 {item.title}
               </h3>
@@ -134,7 +120,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <GlassCard className="mb-8 sm:mb-10 animate-slide-up" style={{ animationDelay: '120ms' }}>
+      <GlassCard className="mb-8 sm:mb-10">
         <h2 className="font-display text-xl font-semibold mb-5 text-theme-primary">
           Stack & interesses
         </h2>
@@ -142,7 +128,7 @@ export default function AboutPage() {
           {skills.map((skill) => (
             <span
               key={skill}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-theme-surface border border-theme-border text-theme-secondary text-sm hover:border-theme-secondary transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-theme-surface border border-theme-border text-theme-secondary text-sm"
             >
               <SkillIcon name={skill} />
               {skill}
@@ -151,15 +137,13 @@ export default function AboutPage() {
         </div>
       </GlassCard>
 
-      <GlassCard className="mb-8 sm:mb-10 animate-slide-up" style={{ animationDelay: '160ms' }}>
+      <GlassCard className="mb-8 sm:mb-10">
         <h2 className="font-display text-xl font-semibold mb-4 text-theme-primary">Em destaque</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {featured.map((item) => (
             <Link key={item.href} href={item.href} className="group block">
-              <div className="p-4 rounded-xl bg-theme-surface border border-theme-border hover:border-theme-secondary transition-colors h-full">
-                <h3 className="font-display font-semibold text-theme-primary group-hover:text-gradient transition-all">
-                  {item.title}
-                </h3>
+              <div className="p-4 rounded-lg bg-theme-surface border border-theme-border hover:border-theme-secondary transition-colors h-full">
+                <h3 className="font-display font-semibold text-theme-primary">{item.title}</h3>
                 <p className="text-theme-muted text-sm mt-1.5 leading-snug">{item.blurb}</p>
               </div>
             </Link>
@@ -167,7 +151,7 @@ export default function AboutPage() {
         </div>
       </GlassCard>
 
-      <GlassCard className="animate-slide-up" style={{ animationDelay: '200ms' }}>
+      <GlassCard>
         <h2 className="font-display text-xl font-semibold mb-3 text-theme-primary">Contato</h2>
         <p className="text-theme-secondary mb-6 max-w-xl">
           Aberto a conversas sobre linguagens, engines nativas e toolkits sem web stack.

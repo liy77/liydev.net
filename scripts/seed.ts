@@ -61,9 +61,15 @@ async function seed() {
     throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set')
   }
 
-  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email)
-  if (!existing) {
-    const hash = await hashPassword(password)
+  // Always sync admin password from env so local login stays usable after rotates.
+  const hash = await hashPassword(password)
+  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email) as
+    | { id: number }
+    | undefined
+  if (existing) {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, existing.id)
+    console.log('Admin password synced from env')
+  } else {
     db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, hash)
     console.log('Admin user created')
   }

@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'sans-serif'],
-        display: ['var(--font-display)', 'ui-sans-serif', 'sans-serif'],
+        display: ['var(--font-display)', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
         glass: {
@@ -33,9 +33,9 @@ const config: Config = {
         xs: '390px',
       },
       animation: {
-        'fade-in': 'fadeIn 0.55s ease-out both',
-        'slide-up': 'slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'reveal': 'reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fadeIn 0.5s ease-out both',
+        'slide-up': 'slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
+        reveal: 'reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
         fadeIn: {
@@ -43,12 +43,12 @@ const config: Config = {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(22px)' },
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         reveal: {
-          '0%': { opacity: '0', transform: 'translateY(28px) scale(0.985)' },
-          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },
