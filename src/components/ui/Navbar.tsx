@@ -27,7 +27,7 @@ export default function Navbar() {
             className="font-display text-[1.05rem] sm:text-lg font-medium tracking-tight text-theme-primary"
             onClick={() => setOpen(false)}
           >
-            liy.dev
+            Brian Rhudy
           </Link>
 
           <nav className="hidden sm:flex items-center gap-8" aria-label="Principal">

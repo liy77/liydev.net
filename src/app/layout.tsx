@@ -6,6 +6,8 @@ import Navbar from '@/components/ui/Navbar'
 import ThemeProvider from '@/components/ui/ThemeProvider'
 import BackgroundMusic from '@/components/ui/BackgroundMusic'
 import MediaCredits from '@/components/ui/MediaCredits'
+import SocialLinks from '@/components/ui/SocialLinks'
+import { SITE_NAME, SITE_ROLE_PT, SITE_SUMMARY_PT } from '@/lib/site'
 
 const figtree = Figtree({
   subsets: ['latin'],
@@ -21,13 +23,12 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Brian Rhudy — liy.dev',
-    template: '%s · Brian Rhudy',
+    default: `${SITE_NAME} — Ciência da Computação`,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    'Brian Rhudy, estudante de Ciência da Computação. Linguagens, toolkits nativos e engines construídos do zero.',
-  authors: [{ name: 'Brian Rhudy', url: 'https://liy.dev' }],
-  creator: 'Brian Rhudy',
+  description: `${SITE_NAME}, ${SITE_ROLE_PT.toLowerCase()}. ${SITE_SUMMARY_PT}`,
+  authors: [{ name: SITE_NAME, url: 'https://github.com/liy77' }],
+  creator: SITE_NAME,
   icons: {
     icon: '/favicon.svg',
   },
@@ -78,9 +79,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <BackgroundMusic />
           <footer className="relative z-10 mt-4 border-t hairline">
-            <div className="page-shell py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-theme-muted">
-              <p>© {new Date().getFullYear()} Brian Rhudy · liy.dev</p>
-              <p className="text-theme-muted/80">Ciência da Computação — do parser ao pixel.</p>
+            <div className="page-shell py-10 sm:py-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between text-sm text-theme-muted">
+              <div className="space-y-1">
+                <p>© {new Date().getFullYear()} {SITE_NAME}</p>
+                <p className="text-theme-muted/80">{SITE_ROLE_PT}</p>
+              </div>
+              <SocialLinks />
             </div>
             <div className="page-shell pb-8">
               <MediaCredits />
