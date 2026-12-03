@@ -22,9 +22,9 @@ export default function MediaCredits() {
   if (!credits.image && !credits.music) return null
 
   return (
-    <div className="mt-2 space-y-0.5 text-xs text-theme-muted">
-      {credits.image && <p>🖼️ Imagem de fundo: {credits.image}</p>}
-      {credits.music && <p>🎵 Música: {credits.music}</p>}
+    <div className="space-y-0.5 text-xs text-theme-muted">
+      {credits.image && <p>Imagem de fundo: {credits.image}</p>}
+      {credits.music && <p>Música: {credits.music}</p>}
     </div>
   )
 }

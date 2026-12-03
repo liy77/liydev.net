@@ -36,8 +36,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ece8e1' },
-    { media: '(prefers-color-scheme: dark)', color: '#070b0d' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f1ed' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0d10' },
   ],
 }
 
@@ -72,9 +72,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           {children}
           <BackgroundMusic />
-          <footer className="relative z-10 px-4 sm:px-6 py-10 text-center text-sm text-theme-muted">
-            <p>© {new Date().getFullYear()} liy.dev — sistemas nativos, do parser ao pixel.</p>
-            <MediaCredits />
+          <footer className="relative z-10 mt-4 border-t hairline">
+            <div className="page-shell py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-theme-muted">
+              <p>© {new Date().getFullYear()} liy.dev</p>
+              <p className="text-theme-muted/80">Sistemas nativos — do parser ao pixel.</p>
+            </div>
+            <div className="page-shell pb-8">
+              <MediaCredits />
+            </div>
           </footer>
         </ThemeProvider>
       </body>

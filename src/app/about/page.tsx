@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import GlassCard from '@/components/ui/GlassCard'
 import Button from '@/components/ui/Button'
 import SkillIcon from '@/components/ui/SkillIcon'
 
@@ -54,121 +53,125 @@ const featured = [
   },
 ]
 
-const socialLinks = [{ name: 'GitHub', url: 'https://github.com/liy77' }]
-
 export default function AboutPage() {
   return (
-    <main className="min-h-screen px-4 sm:px-6 py-10 sm:py-14 max-w-5xl mx-auto">
-      <section className="mb-10 sm:mb-14 max-w-3xl">
-        <p className="section-label mb-3 text-on-bg">Perfil</p>
-        <h1 className="font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-[1.05] mb-4 sm:mb-5 text-on-bg">
-          <span className="text-gradient">liy.dev</span>
+    <main className="page-shell py-12 sm:py-16 lg:py-20">
+      <header className="max-w-3xl mb-14 sm:mb-16 pb-10 border-b hairline">
+        <p className="section-label mb-4">Perfil</p>
+        <h1 className="font-display text-[clamp(2.25rem,5.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-theme-primary mb-5">
+          Desenvolvedor de sistemas
         </h1>
-        <p className="font-display text-xl sm:text-2xl text-theme-primary leading-snug mb-4 text-on-bg">
-          Desenvolvedor de sistemas — linguagens, UI nativa e engines.
-        </p>
-        <p className="text-theme-secondary text-base sm:text-lg leading-relaxed text-on-bg max-w-2xl">
+        <p className="text-theme-secondary text-base sm:text-lg leading-relaxed max-w-2xl">
           Foco em software que controla a máquina de verdade: toolchains, toolkits sem browser e
           runtimes de jogo. Cada projeto cobre a pilha inteira — da sintaxe ao frame na tela.
         </p>
-      </section>
+      </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_0.85fr] gap-4 sm:gap-6 mb-8 sm:mb-10">
-        <GlassCard>
-          <h2 className="font-display text-xl font-semibold mb-4 text-theme-primary">Como trabalho</h2>
-          <p className="text-theme-secondary leading-relaxed mb-4">
-            Prefiro abstrações finas e ownership claro. Se algo precisa ser rápido, previsível e
-            portátil, construo a camada — não embrulho uma stack web e chamo de nativo.
-          </p>
-          <p className="text-theme-secondary leading-relaxed">
-            O fio condutor dos projetos é o mesmo: Mikasa para expressar lógica, Mocida para
-            interface, Mocidad para o produto final do jogo. Três peças, um ecossistema.
-          </p>
-        </GlassCard>
-
-        <GlassCard className="flex flex-col justify-center">
-          <div
-            className="relative w-20 h-20 mb-4 rounded-xl overflow-hidden flex items-center justify-center text-3xl font-display font-semibold text-white"
-            style={{
-              background: 'color-mix(in srgb, var(--accent-blue) 75%, #0a1210)',
-            }}
-          >
-            L
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-14 sm:mb-16">
+        <div className="lg:col-span-7">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-theme-primary mb-4">
+            Como trabalho
+          </h2>
+          <div className="space-y-4 text-theme-secondary leading-relaxed text-[0.975rem]">
+            <p>
+              Prefiro abstrações finas e ownership claro. Se algo precisa ser rápido, previsível e
+              portátil, construo a camada — não embrulho uma stack web e chamo de nativo.
+            </p>
+            <p>
+              O fio condutor dos projetos é o mesmo: Mikasa para expressar lógica, Mocida para
+              interface, Mocidad para o produto final do jogo. Três peças, um ecossistema.
+            </p>
           </div>
-          <h3 className="font-display text-lg font-semibold text-theme-primary">liy</h3>
-          <p className="text-theme-muted text-sm mt-1">Systems · languages · native UI</p>
-          <p className="text-theme-secondary text-sm mt-4 leading-relaxed">
+        </div>
+        <aside className="lg:col-span-5 lg:pl-6 lg:border-l hairline">
+          <p className="font-display text-lg font-medium text-theme-primary">liy</p>
+          <p className="text-theme-muted text-sm mt-1 mb-4">Systems · languages · native UI</p>
+          <p className="text-theme-secondary text-sm leading-relaxed">
             Rust, C e TypeScript no dia a dia. SDL3 na renderização. DX que não sacrifica
             performance.
           </p>
-        </GlassCard>
-      </div>
+        </aside>
+      </section>
 
-      <section className="mb-8 sm:mb-10">
-        <h2 className="font-display text-2xl font-semibold mb-4 sm:mb-5 text-theme-primary text-on-bg">
-          Forças
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {strengths.map((item) => (
-            <GlassCard key={item.title}>
-              <h3 className="font-display text-base font-semibold mb-2 text-theme-primary">
+      <section className="mb-14 sm:mb-16">
+        <div className="mb-6 pb-4 border-b hairline">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-theme-primary">
+            Forças
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+          {strengths.map((item, i) => (
+            <div key={item.title} className={i > 0 ? 'md:border-l md:pl-6 hairline' : ''}>
+              <h3 className="text-sm font-semibold tracking-tight text-theme-primary mb-2">
                 {item.title}
               </h3>
-              <p className="text-theme-secondary text-sm leading-relaxed">{item.body}</p>
-            </GlassCard>
+              <p className="text-theme-muted text-sm leading-relaxed">{item.body}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      <GlassCard className="mb-8 sm:mb-10">
-        <h2 className="font-display text-xl font-semibold mb-5 text-theme-primary">
-          Stack & interesses
-        </h2>
-        <div className="flex flex-wrap gap-2 sm:gap-3">
+      <section className="mb-14 sm:mb-16">
+        <div className="mb-6 pb-4 border-b hairline">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-theme-primary">
+            Stack
+          </h2>
+        </div>
+        <ul className="flex flex-wrap gap-2">
           {skills.map((skill) => (
-            <span
+            <li
               key={skill}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-theme-surface border border-theme-border text-theme-secondary text-sm"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border hairline text-theme-secondary text-sm"
             >
               <SkillIcon name={skill} />
               {skill}
-            </span>
+            </li>
           ))}
-        </div>
-      </GlassCard>
+        </ul>
+      </section>
 
-      <GlassCard className="mb-8 sm:mb-10">
-        <h2 className="font-display text-xl font-semibold mb-4 text-theme-primary">Em destaque</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <section className="mb-14 sm:mb-16">
+        <div className="mb-6 pb-4 border-b hairline">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-theme-primary">
+            Em destaque
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x hairline border hairline rounded-md overflow-hidden">
           {featured.map((item) => (
-            <Link key={item.href} href={item.href} className="group block">
-              <div className="p-4 rounded-lg bg-theme-surface border border-theme-border hover:border-theme-secondary transition-colors h-full">
-                <h3 className="font-display font-semibold text-theme-primary">{item.title}</h3>
-                <p className="text-theme-muted text-sm mt-1.5 leading-snug">{item.blurb}</p>
-              </div>
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group block p-5 sm:p-6 hover:bg-theme-surface transition-colors"
+            >
+              <h3 className="font-display text-lg font-medium text-theme-primary mb-1.5">
+                {item.title}
+              </h3>
+              <p className="text-theme-muted text-sm leading-snug">{item.blurb}</p>
             </Link>
           ))}
         </div>
-      </GlassCard>
+      </section>
 
-      <GlassCard>
-        <h2 className="font-display text-xl font-semibold mb-3 text-theme-primary">Contato</h2>
-        <p className="text-theme-secondary mb-6 max-w-xl">
+      <section className="pt-2 pb-4">
+        <div className="mb-5 pb-4 border-b hairline">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-theme-primary">
+            Contato
+          </h2>
+        </div>
+        <p className="text-theme-secondary mb-6 max-w-xl text-[0.975rem] leading-relaxed">
           Aberto a conversas sobre linguagens, engines nativas e toolkits sem web stack.
         </p>
         <div className="flex flex-col xs:flex-row flex-wrap gap-3">
-          {socialLinks.map((link) => (
-            <Button key={link.name} asChild className="min-h-11">
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.name}
-              </a>
-            </Button>
-          ))}
+          <Button asChild className="min-h-11">
+            <a href="https://github.com/liy77" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </Button>
           <Button variant="secondary" asChild className="min-h-11">
             <Link href="/">Ver projetos</Link>
           </Button>
         </div>
-      </GlassCard>
+      </section>
     </main>
   )
 }

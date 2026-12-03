@@ -10,8 +10,6 @@ interface HeroBackgroundProps {
 
 /**
  * Full-bleed hero media: muted autoplay loop with poster fallback.
- * If the video fails or reduced-motion is preferred, only the poster shows.
- *
  * Video: Pexels #13522186 by Raddy — see public/media/ATTRIBUTION.md
  */
 export default function HeroBackground({
@@ -69,15 +67,15 @@ export default function HeroBackground({
         fill
         priority
         sizes="100vw"
-        className={`object-cover object-[center_30%] sm:object-center transition-opacity duration-700 ${
-          showVideo ? 'opacity-0' : 'opacity-60'
+        className={`object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
+          showVideo ? 'opacity-0' : 'opacity-50'
         }`}
       />
 
       <video
         ref={videoRef}
-        className={`absolute inset-0 h-full w-full object-cover object-[center_30%] sm:object-center transition-opacity duration-700 ${
-          showVideo ? 'opacity-55 sm:opacity-60' : 'opacity-0'
+        className={`absolute inset-0 h-full w-full object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
+          showVideo ? 'opacity-45 sm:opacity-50' : 'opacity-0'
         }`}
         poster={posterSrc}
         muted
@@ -90,30 +88,23 @@ export default function HeroBackground({
         <source src={videoSrc} type="video/mp4" />
       </video>
 
-      {/* Stronger filmic scrim so faces/screens don't fight the type */}
       <div
         className="absolute inset-0"
         style={{
           background: `
-            linear-gradient(105deg,
-              color-mix(in srgb, var(--background-start) 92%, transparent) 0%,
-              color-mix(in srgb, var(--background-start) 72%, transparent) 28%,
-              color-mix(in srgb, var(--background-mid) 42%, transparent) 55%,
-              color-mix(in srgb, var(--background-end) 58%, transparent) 100%
+            linear-gradient(100deg,
+              color-mix(in srgb, var(--background-start) 94%, transparent) 0%,
+              color-mix(in srgb, var(--background-start) 78%, transparent) 26%,
+              color-mix(in srgb, var(--background-mid) 38%, transparent) 58%,
+              color-mix(in srgb, var(--background-end) 52%, transparent) 100%
             ),
             linear-gradient(180deg,
-              rgba(0,0,0,0.55) 0%,
-              rgba(0,0,0,0.18) 32%,
-              rgba(0,0,0,0.22) 58%,
-              color-mix(in srgb, var(--background-end) 94%, transparent) 100%
+              rgba(0,0,0,0.5) 0%,
+              rgba(0,0,0,0.12) 36%,
+              rgba(0,0,0,0.28) 72%,
+              color-mix(in srgb, var(--background-end) 96%, transparent) 100%
             )
           `,
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-24 sm:h-28 pointer-events-none"
-        style={{
-          background: 'linear-gradient(180deg, color-mix(in srgb, var(--background-start) 70%, transparent), transparent)',
         }}
       />
     </div>
