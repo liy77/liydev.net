@@ -11,7 +11,8 @@
     "test:run": "vitest run",
     "seed": "tsx scripts/seed.ts",
     "ensure-admin": "tsx scripts/ensure-admin.ts",
-    "bootstrap-local": "node scripts/bootstrap-local-env.mjs"
+    "bootstrap-local": "node scripts/bootstrap-local-env.mjs",
+    "generate-hero-video": "node scripts/generate-hero-video.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

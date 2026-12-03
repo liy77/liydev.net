@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${figtree.variable} ${newsreader.variable} font-sans antialiased relative min-h-screen pt-[4.5rem] sm:pt-24`}
+        className={`${figtree.variable} ${newsreader.variable} font-sans antialiased relative min-h-screen pt-14 sm:pt-16`}
       >
         <ThemeProvider>
           <div id="site-bg" aria-hidden="true" />

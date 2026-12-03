@@ -13,7 +13,7 @@ export default function ThemeToggle() {
   // Avoid hydration mismatch by rendering a placeholder until mounted
   if (!mounted) {
     return (
-      <div className="p-2 rounded-lg bg-theme-surface border border-theme-border text-theme-muted">
+      <div className="p-2 rounded-md text-theme-muted">
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
             strokeLinecap="round"
@@ -29,7 +29,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-theme-surface border border-theme-border text-theme-secondary hover:bg-theme-surface hover:text-theme-primary transition-all"
+      className="p-2 rounded-md text-theme-secondary hover:text-theme-primary transition-colors"
       aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
     >
       {theme === 'dark' ? (

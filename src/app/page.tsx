@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { Metadata } from 'next'
 import ProjectCard from '@/components/projects/ProjectCard'
 import Button from '@/components/ui/Button'
+import HeroBackground from '@/components/ui/HeroBackground'
 import { getAllProjects } from '@/lib/projects'
 
 export const dynamic = 'force-dynamic'
@@ -15,36 +15,17 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const projects = getAllProjects()
-  const featuredVisual =
+  const posterSrc =
     projects.find((p) => p.slug === 'mocidad')?.image_path ||
     projects[0]?.image_path ||
-    '/uploads/thumbnails/mocidad-editor.png'
+    '/media/hero-poster.png'
 
   return (
     <main className="relative">
-      <section className="relative min-h-[calc(100dvh-4.5rem)] sm:min-h-[calc(100dvh-6rem)] flex items-end sm:items-center overflow-hidden">
-        <div className="absolute inset-0 -z-[1]" aria-hidden="true">
-          <Image
-            src={featuredVisual}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-40 sm:opacity-45"
-          />
-          {/* Filmic letterbox / contrast framing */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `
-                linear-gradient(90deg, color-mix(in srgb, var(--background-start) 88%, transparent) 0%, color-mix(in srgb, var(--background-start) 35%, transparent) 42%, color-mix(in srgb, var(--background-end) 55%, transparent) 100%),
-                linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 28%, transparent 62%, color-mix(in srgb, var(--background-end) 92%, transparent) 100%)
-              `,
-            }}
-          />
-        </div>
+      <section className="relative min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex items-end sm:items-center overflow-hidden">
+        <HeroBackground posterSrc={posterSrc} videoSrc="/media/hero-loop.mp4" />
 
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-20 sm:py-24">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-20 sm:py-24 relative z-0">
           <h1 className="font-display text-[clamp(3rem,11vw,6.25rem)] leading-[0.94] font-semibold mb-5 sm:mb-7 animate-reveal text-on-bg">
             <span className="text-gradient">liy.dev</span>
           </h1>
