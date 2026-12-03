@@ -15,15 +15,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const projects = getAllProjects()
-  const posterSrc =
-    projects.find((p) => p.slug === 'mocidad')?.image_path ||
-    projects[0]?.image_path ||
-    '/media/hero-poster.png'
 
   return (
     <main className="relative">
       <section className="relative min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex items-end sm:items-center overflow-hidden">
-        <HeroBackground posterSrc={posterSrc} videoSrc="/media/hero-loop.mp4" />
+        <HeroBackground />
 
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-20 sm:py-24 relative z-0">
           <h1 className="font-display text-[clamp(3rem,11vw,6.25rem)] leading-[0.94] font-semibold mb-5 sm:mb-7 animate-reveal text-on-bg">
