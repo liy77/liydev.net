@@ -6,7 +6,7 @@ import HeroBackground from '@/components/ui/HeroBackground'
 import HeroStage from '@/components/ui/HeroStage'
 import Reveal from '@/components/ui/Reveal'
 import SocialLinks from '@/components/ui/SocialLinks'
-import { getPublicProjects } from '@/lib/publicCatalog'
+import { getVercelPublicProjects } from '@/lib/publicCatalog'
 import { SITE_NAME, SITE_ROLE_PT, SITE_SUMMARY_PT } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -18,8 +18,11 @@ export const metadata: Metadata = {
   description: `${SITE_NAME}, ${SITE_ROLE_PT.toLowerCase()}. ${SITE_SUMMARY_PT}`,
 }
 
-export default function HomePage() {
-  const projects = getPublicProjects()
+export default async function HomePage() {
+  const projects =
+    process.env.VERCEL === '1'
+      ? getVercelPublicProjects()
+      : (await import('@/lib/projects')).getAllProjects()
 
   return (
     <main className="relative">
