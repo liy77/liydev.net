@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import GlassCard from '@/components/ui/GlassCard'
 import type { Project } from '@/types'
 
 interface ProjectCardProps {
@@ -9,36 +8,33 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${project.slug}`} className="block group">
-      <GlassCard className="h-full relative overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-blue-500/10">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-purple-500/0 to-pink-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-        <div className="relative aspect-video mb-4 overflow-hidden rounded-lg">
+    <Link href={`/projects/${project.slug}`} className="group block h-full">
+      <article className="h-full flex flex-col">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-theme-surface border hairline mb-4">
           <Image
             src={project.image_path}
             alt={project.title}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-[filter] duration-300 group-hover:brightness-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
 
-        <div className="relative">
-          <h3 className="text-xl font-semibold mb-2 text-theme-primary group-hover:text-gradient transition-all duration-300">
+        <div className="flex flex-col flex-1">
+          <h3 className="font-display text-xl font-medium tracking-tight text-theme-primary mb-2 group-hover:text-theme-secondary transition-colors">
             {project.title}
           </h3>
-          <p className="text-theme-secondary text-sm line-clamp-2 group-hover:text-theme-primary transition-colors duration-300">
+          <p className="text-theme-muted text-[0.875rem] leading-relaxed line-clamp-2 mb-4">
             {project.short_description}
           </p>
-          <div className="mt-4 flex items-center text-sm text-blue-500 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-            Ver detalhes
-            <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </div>
+          <span
+            className="mt-auto text-[0.8125rem] font-medium tracking-wide"
+            style={{ color: 'var(--accent-blue)' }}
+          >
+            Detalhes
+          </span>
         </div>
-      </GlassCard>
+      </article>
     </Link>
   )
 }

@@ -1,12 +1,56 @@
 import dotenv from 'dotenv'
 dotenv.config({ path: '.env.local' })
 
+const PROJECTS = [
+  {
+    title: 'Mikasa',
+    slug: 'mikasa',
+    short_description:
+      'Linguagem de alto nível que transpila para Rust, com interpretador Astra para iteração imediata.',
+    description: `Mikasa (antes Copper) é uma linguagem de alto nível que transpila para Rust. Mantém a performance do Rust com sintaxe moderna: interpolação de strings, optional chaining, ternários e formas de loop/match/closure no estilo de scripting.
+
+O toolchain mikasa (antes cforge) cuida de build e execução. O interpretador Astra roda .mika na hora — sem passo de compile — ideal para prototipar. Extensões recomendadas: .mika (fonte), .ast (bytecode Astra).`,
+    image_path: '/uploads/thumbnails/mikasa.png',
+    github_url: 'https://github.com/liy77/mikasa',
+    website_url: '',
+    display_order: 0,
+    legacy_slugs: ['copper-lang'],
+  },
+  {
+    title: 'Mocida',
+    slug: 'mocida',
+    short_description:
+      'Toolkit de UI nativo em C sobre SDL3, com bindings idiomáticos em Rust e MUI declarativo.',
+    description: `Mocida é um toolkit de UI modular escrito em C sobre SDL3. O monorepo inclui a biblioteca C, bindings Rust (mocida-sys + mocida idiomático) e um orquestrador de build em Python que compila tudo em um comando cross-platform.
+
+Foi pensada para ser leve e nativa — sem stack web. O MUI (MocidaUI) descreve interfaces de forma declarativa e alimenta editores e apps como o Mocidad.`,
+    image_path: '/uploads/thumbnails/mocida.webp',
+    github_url: 'https://github.com/liy77/mocida',
+    website_url: '',
+    display_order: 1,
+    legacy_slugs: [] as string[],
+  },
+  {
+    title: 'Mocidad',
+    slug: 'mocidad',
+    short_description:
+      'Engine de jogos 2D nativa + editor, construída com Mocida e a linguagem Mikasa.',
+    description: `Mocidad (antes OndaEngine) é uma engine de jogos 2D com editor completo. Renderização nativa Metal / Direct3D / Vulkan via SDL3 — sem Electron, sem web stack. O editor traz hierarchy, scene view, inspector, code editor com Mikasa, input map, asset store e hot-reload.
+
+O host é Rust; a lógica da engine e do editor é escrita em Mikasa (.mika) e MUI. Projetada para macOS, Windows e Linux.`,
+    image_path: '/uploads/thumbnails/mocidad-editor.png',
+    github_url: 'https://github.com/liy77/OndaEngine',
+    website_url: '',
+    display_order: 2,
+    legacy_slugs: ['ondaengine', 'onda-engine'],
+  },
+]
+
 async function seed() {
   const { getDatabase, initializeDatabase } = await import('../src/lib/db')
   const { hashPassword } = await import('../src/lib/auth')
-  const { createProject } = await import('../src/lib/projects')
+  const { createProject, getProjectBySlug, updateProject } = await import('../src/lib/projects')
 
-  // Initialize database schema
   initializeDatabase()
   const db = getDatabase()
 
@@ -17,63 +61,45 @@ async function seed() {
     throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set')
   }
 
-  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email)
-  if (!existing) {
-    const hash = await hashPassword(password)
+  // Always sync admin password from env so local login stays usable after rotates.
+  const hash = await hashPassword(password)
+  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email) as
+    | { id: number }
+    | undefined
+  if (existing) {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, existing.id)
+    console.log('Admin password synced from env')
+  } else {
     db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, hash)
     console.log('Admin user created')
   }
 
-  const existingProjects = db.prepare('SELECT COUNT(*) as count FROM projects').get() as { count: number }
-  if (existingProjects.count > 0) {
-    console.log('Projects already seeded')
-    process.exit(0)
+  for (const project of PROJECTS) {
+    const { legacy_slugs, ...payload } = project
+    let row = getProjectBySlug(payload.slug)
+
+    if (!row) {
+      for (const legacy of legacy_slugs) {
+        const old = getProjectBySlug(legacy)
+        if (old) {
+          updateProject(old.id, payload)
+          console.log(`Renamed project ${legacy} → ${payload.slug}`)
+          row = getProjectBySlug(payload.slug)
+          break
+        }
+      }
+    }
+
+    if (row) {
+      updateProject(row.id, payload)
+      console.log(`Updated project ${payload.slug}`)
+    } else {
+      createProject(payload)
+      console.log(`Created project ${payload.slug}`)
+    }
   }
 
-  const projects = [
-    {
-      title: 'Copper Lang',
-      slug: 'copper-lang',
-      short_description: 'Uma linguagem de alto nível que transpila para Rust, mantendo performance com sintaxe moderna.',
-      description: `Copper é uma linguagem de alto nível que transpila para Rust. Ela combina a performance do Rust com uma sintaxe que parece uma linguagem de script moderna: interpolação de strings, optional chaining, ternários, e formas de loop/match/closure no estilo JavaScript.
-
-O toolchain "cforge" cuida da compilação, instalação e execução de projetos Copper. A linguagem suporta classes, imports, e uma std crescente.`,
-      image_path: '/uploads/thumbnails/copper-lang.webp',
-      github_url: 'https://github.com/liy77/copper-lang',
-      website_url: '',
-      display_order: 0,
-    },
-    {
-      title: 'Mocida',
-      slug: 'mocida',
-      short_description: 'Toolkit de UI modular em C sobre SDL3, com bindings idiomáticos em Rust.',
-      description: `Mocida é um toolkit de UI modular escrito em C sobre SDL3. O monorepo inclui a biblioteca C, bindings Rust (mocida-sys + mocida idiomático), e um build orchestrator em Python que compila tudo em um único comando cross-platform.
-
-Foi projetada para ser leve, nativa e sem depender de stacks web.`,
-      image_path: '/uploads/thumbnails/mocida.webp',
-      github_url: 'https://github.com/liy77/mocida',
-      website_url: '',
-      display_order: 1,
-    },
-    {
-      title: 'OndaEngine',
-      slug: 'ondaengine',
-      short_description: 'Engine de jogos 2D + editor, construída com Mocida e a linguagem Copper.',
-      description: `OndaEngine é uma engine de jogos 2D com editor completo. O editor tem visual VSCode — file tree, editor com syntax highlighting, inspector, scene view e play mode — e é escrito inteiramente em MUI, o sistema declarativo de UI do Mocida.
-
-O host é Rust, a engine é Copper, e a renderização é SDL3 nativa, sem Electron, sem web stack.`,
-      image_path: '/uploads/thumbnails/ondaengine.webp',
-      github_url: 'https://github.com/liy77/OndaEngine',
-      website_url: '',
-      display_order: 2,
-    },
-  ]
-
-  for (const project of projects) {
-    createProject(project)
-  }
-
-  console.log('Projects seeded')
+  console.log('Projects seeded / refreshed')
 }
 
 seed().catch((err) => {

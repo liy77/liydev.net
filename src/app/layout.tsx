@@ -1,25 +1,47 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Figtree, Newsreader } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
-import AnimatedBackground from '@/components/ui/AnimatedBackground'
 import Navbar from '@/components/ui/Navbar'
 import ThemeProvider from '@/components/ui/ThemeProvider'
 import BackgroundMusic from '@/components/ui/BackgroundMusic'
 import MediaCredits from '@/components/ui/MediaCredits'
+import SocialLinks from '@/components/ui/SocialLinks'
+import { SITE_NAME, SITE_ROLE_PT, SITE_SUMMARY_PT } from '@/lib/site'
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-body',
+})
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
 })
 
 export const metadata: Metadata = {
-  title: 'liy.dev — Portfolio',
-  description: 'Projetos pessoais de desenvolvimento de software',
+  title: {
+    default: `${SITE_NAME} — Ciência da Computação`,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: `${SITE_NAME}, ${SITE_ROLE_PT.toLowerCase()}. ${SITE_SUMMARY_PT}`,
+  authors: [{ name: SITE_NAME, url: 'https://github.com/liy77' }],
+  creator: SITE_NAME,
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: [{ url: '/favicon.ico' }],
   },
   appleWebApp: {
+    title: SITE_NAME,
     statusBarStyle: 'black-translucent',
   },
 }
@@ -28,9 +50,10 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  // Dark default so the mobile browser chrome matches before JS applies the
-  // active theme. ThemeProvider/applySettingsToCSS updates this at runtime.
-  themeColor: '#06120c',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f3f1ed' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0d10' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,16 +78,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased relative min-h-screen pt-24`}>
+      <body
+        className={`${figtree.variable} ${newsreader.variable} font-sans antialiased relative min-h-screen pt-14 sm:pt-16`}
+      >
         <ThemeProvider>
           <div id="site-bg" aria-hidden="true" />
-          <AnimatedBackground />
+          <div className="site-atmosphere" aria-hidden="true" />
           <Navbar />
           {children}
           <BackgroundMusic />
-          <footer className="relative z-10 px-6 py-8 text-center text-sm text-theme-muted">
-            <p>© {new Date().getFullYear()} liy.dev — Construído com Next.js, SQLite e muito café.</p>
-            <MediaCredits />
+          <footer className="relative z-10 mt-4 border-t hairline">
+            <div className="page-shell py-10 sm:py-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between text-sm text-theme-muted">
+              <div className="space-y-1">
+                <p>© {new Date().getFullYear()} {SITE_NAME}</p>
+                <p className="text-theme-muted/80">{SITE_ROLE_PT}</p>
+              </div>
+              <SocialLinks />
+            </div>
+            <div className="page-shell pb-8">
+              <MediaCredits />
+            </div>
           </footer>
         </ThemeProvider>
       </body>

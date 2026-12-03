@@ -129,7 +129,7 @@ export default function ProjectForm({ project }: ProjectFormProps) {
               id="slug"
               name="slug"
               defaultValue={project?.slug}
-              placeholder="Slug (ex: copper-lang)"
+              placeholder="Slug (ex: mikasa)"
               onBlur={handleSlugBlur}
               required
             />

@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3'
 import fs from 'fs'
 import path from 'path'
+import { ensureDefaultProjects } from './defaultProjects'
 import { seedDefaultPresets } from './themePresets'
 
 let db: InstanceType<typeof Database> | null = null
@@ -86,10 +87,19 @@ export function getDatabase(): InstanceType<typeof Database> {
   }
 
   const rawDbPath = process.env.DATABASE_URL ?? path.join('data', 'portfolio.db')
-  const effectiveDbPath =
+  let effectiveDbPath =
     typeof rawDbPath === 'string' && rawDbPath.trim() !== ''
       ? rawDbPath
       : path.join('data', 'portfolio.db')
+
+  // Vercel serverless FS is read-only except /tmp — remap relative SQLite paths.
+  if (
+    process.env.VERCEL === '1' &&
+    effectiveDbPath !== ':memory:' &&
+    !path.isAbsolute(effectiveDbPath)
+  ) {
+    effectiveDbPath = path.join('/tmp', path.basename(effectiveDbPath) || 'portfolio.db')
+  }
 
   // SQLite treats `:memory:` as a special name for an in-memory database.
   // Do not resolve it to an absolute path or create parent directories.
@@ -99,8 +109,19 @@ export function getDatabase(): InstanceType<typeof Database> {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true })
   }
 
-  db = new Database(dbPath)
-  db.pragma('journal_mode = WAL')
+  try {
+    db = new Database(dbPath)
+    // WAL needs sidecar files; prefer DELETE on ephemeral/serverless disks.
+    db.pragma(process.env.VERCEL === '1' ? 'journal_mode = DELETE' : 'journal_mode = WAL')
+  } catch (error) {
+    if (process.env.VERCEL === '1' && dbPath !== ':memory:') {
+      console.error('SQLite file open failed on Vercel; falling back to :memory:', error)
+      db = new Database(':memory:')
+      db.pragma('journal_mode = DELETE')
+    } else {
+      throw error
+    }
+  }
 
   // In production/runtime environments, initialize the schema automatically
   // on first connection. Tests continue to initialize explicitly.
@@ -116,7 +137,11 @@ export function initializeDatabase(): void {
   database.exec(SCHEMA_SQL)
   runMigrations(database)
   seedDefaultPresets()
+  // Mark ready before optional seeding so project helpers can open the DB safely.
   initialized = true
+  if (process.env.VERCEL === '1' || process.env.SEED_DEFAULT_PROJECTS === '1') {
+    ensureDefaultProjects()
+  }
 }
 
 function runMigrations(database: InstanceType<typeof Database>): void {
