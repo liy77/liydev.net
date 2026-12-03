@@ -8,9 +8,11 @@ import { getAllProjects } from '@/lib/projects'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'liy.dev — Linguagens, UI nativa e engines',
+  title: {
+    absolute: 'Brian Rhudy — liy.dev',
+  },
   description:
-    'Portfolio de sistemas: Mikasa, Mocida e Mocidad — linguagens, toolkits e engines construídos do zero.',
+    'Brian Rhudy, estudante de Ciência da Computação. Linguagens, UI nativa e engines — Mikasa, Mocida e Mocidad.',
 }
 
 export default function HomePage() {
@@ -22,7 +24,9 @@ export default function HomePage() {
         <HeroBackground />
 
         <div className="page-shell relative z-0 w-full pb-16 sm:pb-20 pt-24 sm:pt-28">
-          <p className="section-label mb-5 sm:mb-6 text-on-bg">Systems engineering</p>
+          <p className="section-label mb-5 sm:mb-6 text-on-bg">
+            Brian Rhudy · Ciência da Computação
+          </p>
           <h1 className="font-display text-[clamp(2.85rem,10vw,5.75rem)] leading-[0.96] font-medium mb-6 sm:mb-7 animate-reveal text-on-bg text-theme-primary max-w-4xl">
             liy.dev
           </h1>
@@ -30,14 +34,14 @@ export default function HomePage() {
             Sistemas nativos, do parser ao pixel.
           </p>
           <p className="text-[0.975rem] sm:text-base text-theme-secondary max-w-md mb-9 sm:mb-10 text-on-bg leading-relaxed prose-measure">
-            Linguagens, toolkits de UI e engines de jogos — software de baixo nível com DX de alto nível.
+            Estudante e desenvolvedor — linguagens, UI nativa e engines com DX de alto nível.
           </p>
           <div className="flex flex-col xs:flex-row flex-wrap gap-3">
             <Button asChild className="min-h-11">
               <Link href="#projetos">Ver projetos</Link>
             </Button>
             <Button variant="secondary" asChild className="min-h-11">
-              <Link href="/about">Sobre o trabalho</Link>
+              <Link href="/about">Sobre Brian</Link>
             </Button>
           </div>
         </div>

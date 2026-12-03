@@ -4,9 +4,9 @@ import Button from '@/components/ui/Button'
 import SkillIcon from '@/components/ui/SkillIcon'
 
 export const metadata: Metadata = {
-  title: 'Sobre | liy.dev',
+  title: 'Sobre',
   description:
-    'Desenvolvedor de sistemas: linguagens, UI nativa e engines de jogos. Mikasa, Mocida e Mocidad.',
+    'Brian Rhudy, estudante de Ciência da Computação — linguagens, UI nativa e engines. Mikasa, Mocida e Mocidad.',
 }
 
 const strengths = [
@@ -57,13 +57,13 @@ export default function AboutPage() {
   return (
     <main className="page-shell py-12 sm:py-16 lg:py-20">
       <header className="max-w-3xl mb-14 sm:mb-16 pb-10 border-b hairline">
-        <p className="section-label mb-4">Perfil</p>
+        <p className="section-label mb-4">Perfil · liy.dev</p>
         <h1 className="font-display text-[clamp(2.25rem,5.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-theme-primary mb-5">
-          Desenvolvedor de sistemas
+          Brian Rhudy
         </h1>
         <p className="text-theme-secondary text-base sm:text-lg leading-relaxed max-w-2xl">
-          Foco em software que controla a máquina de verdade: toolchains, toolkits sem browser e
-          runtimes de jogo. Cada projeto cobre a pilha inteira — da sintaxe ao frame na tela.
+          Estudante de Ciência da Computação e desenvolvedor de sistemas. Foco em software que
+          controla a máquina de verdade: toolchains, toolkits sem browser e runtimes de jogo.
         </p>
       </header>
 
@@ -84,11 +84,13 @@ export default function AboutPage() {
           </div>
         </div>
         <aside className="lg:col-span-5 lg:pl-6 lg:border-l hairline">
-          <p className="font-display text-lg font-medium text-theme-primary">liy</p>
-          <p className="text-theme-muted text-sm mt-1 mb-4">Systems · languages · native UI</p>
+          <p className="font-display text-lg font-medium text-theme-primary">Brian Rhudy</p>
+          <p className="text-theme-muted text-sm mt-1 mb-4">
+            Ciência da Computação · liy.dev
+          </p>
           <p className="text-theme-secondary text-sm leading-relaxed">
-            Rust, C e TypeScript no dia a dia. SDL3 na renderização. DX que não sacrifica
-            performance.
+            Estudante e desenvolvedor. Rust, C e TypeScript no dia a dia. SDL3 na renderização.
+            DX que não sacrifica performance.
           </p>
         </aside>
       </section>

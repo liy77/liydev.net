@@ -15,10 +15,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const project = getProjectBySlug(params.slug)
   if (!project) {
-    return { title: 'Projeto não encontrado | liy.dev' }
+    return { title: 'Projeto não encontrado' }
   }
   return {
-    title: `${project.title} | liy.dev`,
+    title: project.title,
     description: project.short_description || project.description,
   }
 }

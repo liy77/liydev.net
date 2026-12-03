@@ -20,9 +20,14 @@ const newsreader = Newsreader({
 })
 
 export const metadata: Metadata = {
-  title: 'liy.dev — Portfolio',
+  title: {
+    default: 'Brian Rhudy — liy.dev',
+    template: '%s · Brian Rhudy',
+  },
   description:
-    'Linguagens, toolkits nativos e engines de jogos — projetos de sistemas construídos do zero.',
+    'Brian Rhudy, estudante de Ciência da Computação. Linguagens, toolkits nativos e engines construídos do zero.',
+  authors: [{ name: 'Brian Rhudy', url: 'https://liy.dev' }],
+  creator: 'Brian Rhudy',
   icons: {
     icon: '/favicon.svg',
   },
@@ -74,8 +79,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BackgroundMusic />
           <footer className="relative z-10 mt-4 border-t hairline">
             <div className="page-shell py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-theme-muted">
-              <p>© {new Date().getFullYear()} liy.dev</p>
-              <p className="text-theme-muted/80">Sistemas nativos — do parser ao pixel.</p>
+              <p>© {new Date().getFullYear()} Brian Rhudy · liy.dev</p>
+              <p className="text-theme-muted/80">Ciência da Computação — do parser ao pixel.</p>
             </div>
             <div className="page-shell pb-8">
               <MediaCredits />
