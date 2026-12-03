@@ -92,6 +92,134 @@ html.light {
   }
 }
 
+/* —— Cinematic scroll motion —— */
+.hero-stage {
+  --hero-shift: 0px;
+  --hero-fade: 1;
+  --letterbox: 0px;
+}
+
+.hero-parallax-layer {
+  transform: translate3d(0, var(--hero-shift), 0) scale(1.05);
+}
+
+.hero-stage-content {
+  opacity: var(--hero-fade);
+  will-change: opacity;
+}
+
+.film-letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--letterbox);
+  background: #050607;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.film-letterbox--top {
+  top: 0;
+}
+
+.film-letterbox--bottom {
+  bottom: 0;
+}
+
+.film-gate {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--glass-border) 18%,
+    var(--glass-border) 82%,
+    transparent 100%
+  );
+  transform: scaleX(0.35);
+  transform-origin: center;
+  opacity: 0.55;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.reveal.is-visible .film-gate,
+.film-gate.is-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 1.35rem, 0);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-soft {
+  opacity: 0;
+  transform: translate3d(0, 0.7rem, 0);
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-soft.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.film-rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--glass-border);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 80ms);
+}
+
+.reveal.is-visible .film-rule {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax-layer,
+  .hero-stage-content {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .film-letterbox {
+    display: none;
+  }
+
+  .reveal,
+  .reveal-soft,
+  .animate-reveal,
+  .animate-fade-in,
+  .animate-slide-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .film-gate,
+  .film-rule {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
 html {
   background-color: var(--background-end);
   background-image: linear-gradient(180deg, var(--background-start) 0%, var(--background-mid) 60%, var(--background-end) 100%);

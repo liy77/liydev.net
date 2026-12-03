@@ -61,32 +61,34 @@ export default function HeroBackground({
 
   return (
     <div className="absolute inset-0 -z-[1] overflow-hidden" aria-hidden="true">
-      <Image
-        src={posterSrc}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className={`object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
-          showVideo ? 'opacity-0' : 'opacity-50'
-        }`}
-      />
+      <div className="hero-parallax-layer absolute inset-[-6%] will-change-transform">
+        <Image
+          src={posterSrc}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={`object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
+            showVideo ? 'opacity-0' : 'opacity-50'
+          }`}
+        />
 
-      <video
-        ref={videoRef}
-        className={`absolute inset-0 h-full w-full object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
-          showVideo ? 'opacity-45 sm:opacity-50' : 'opacity-0'
-        }`}
-        poster={posterSrc}
-        muted
-        playsInline
-        loop
-        autoPlay
-        preload="metadata"
-        tabIndex={-1}
-      >
-        <source src={videoSrc} type="video/mp4" />
-      </video>
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover object-[center_28%] sm:object-[center_35%] transition-opacity duration-700 ${
+            showVideo ? 'opacity-45 sm:opacity-50' : 'opacity-0'
+          }`}
+          poster={posterSrc}
+          muted
+          playsInline
+          loop
+          autoPlay
+          preload="metadata"
+          tabIndex={-1}
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      </div>
 
       <div
         className="absolute inset-0"
