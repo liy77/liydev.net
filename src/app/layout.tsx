@@ -30,9 +30,18 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: 'https://github.com/liy77' }],
   creator: SITE_NAME,
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: [{ url: '/favicon.ico' }],
   },
   appleWebApp: {
+    title: SITE_NAME,
     statusBarStyle: 'black-translucent',
   },
 }
