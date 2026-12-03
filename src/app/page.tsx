@@ -6,7 +6,7 @@ import HeroBackground from '@/components/ui/HeroBackground'
 import HeroStage from '@/components/ui/HeroStage'
 import Reveal from '@/components/ui/Reveal'
 import SocialLinks from '@/components/ui/SocialLinks'
-import { getAllProjects } from '@/lib/projects'
+import { getPublicProjects } from '@/lib/publicCatalog'
 import { SITE_NAME, SITE_ROLE_PT, SITE_SUMMARY_PT } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  const projects = getAllProjects()
+  const projects = getPublicProjects()
 
   return (
     <main className="relative">
