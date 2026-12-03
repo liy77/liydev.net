@@ -8,6 +8,11 @@ tsconfig.tsbuildinfo
 data/*
 !.gitkeep
 public/uploads/*
-!.gitkeep
+!public/uploads/.gitkeep
+!public/uploads/thumbnails/
+!public/uploads/thumbnails/**
+!public/uploads/presets/
+!public/uploads/presets/**
+!public/uploads/presets/.gitkeep
 .superpowers/
 .playwright-mcp/

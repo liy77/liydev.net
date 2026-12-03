@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Figtree, Syne } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import AnimatedBackground from '@/components/ui/AnimatedBackground'
@@ -8,14 +8,22 @@ import ThemeProvider from '@/components/ui/ThemeProvider'
 import BackgroundMusic from '@/components/ui/BackgroundMusic'
 import MediaCredits from '@/components/ui/MediaCredits'
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-body',
+})
+
+const syne = Syne({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
 })
 
 export const metadata: Metadata = {
   title: 'liy.dev — Portfolio',
-  description: 'Projetos pessoais de desenvolvimento de software',
+  description:
+    'Linguagens, toolkits nativos e engines de jogos — projetos de sistemas construídos do zero.',
   icons: {
     icon: '/favicon.svg',
   },
@@ -28,9 +36,10 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  // Dark default so the mobile browser chrome matches before JS applies the
-  // active theme. ThemeProvider/applySettingsToCSS updates this at runtime.
-  themeColor: '#06120c',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#e8eef2' },
+    { media: '(prefers-color-scheme: dark)', color: '#06120c' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,15 +64,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased relative min-h-screen pt-24`}>
+      <body
+        className={`${figtree.variable} ${syne.variable} font-sans antialiased relative min-h-screen pt-[4.5rem] sm:pt-24`}
+      >
         <ThemeProvider>
           <div id="site-bg" aria-hidden="true" />
+          <div className="site-atmosphere" aria-hidden="true" />
           <AnimatedBackground />
           <Navbar />
           {children}
           <BackgroundMusic />
-          <footer className="relative z-10 px-6 py-8 text-center text-sm text-theme-muted">
-            <p>© {new Date().getFullYear()} liy.dev — Construído com Next.js, SQLite e muito café.</p>
+          <footer className="relative z-10 px-4 sm:px-6 py-10 text-center text-sm text-theme-muted">
+            <p>© {new Date().getFullYear()} liy.dev — sistemas nativos, do parser ao pixel.</p>
             <MediaCredits />
           </footer>
         </ThemeProvider>

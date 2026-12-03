@@ -29,13 +29,16 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   if (!project) notFound()
 
   return (
-    <main className="min-h-screen px-6 py-12 max-w-4xl mx-auto">
-      <Link href="/" className="text-theme-secondary hover:text-theme-primary transition-colors mb-8 inline-block">
-        ← Voltar
+    <main className="min-h-screen px-4 sm:px-6 py-10 sm:py-12 max-w-4xl mx-auto">
+      <Link
+        href="/#projetos"
+        className="text-theme-secondary hover:text-theme-primary transition-colors mb-6 sm:mb-8 inline-block text-sm"
+      >
+        ← Projetos
       </Link>
 
       <GlassCard className="animate-slide-up">
-        <div className="relative aspect-video mb-8 overflow-hidden rounded-xl">
+        <div className="relative aspect-[16/10] sm:aspect-video mb-6 sm:mb-8 overflow-hidden rounded-xl bg-theme-surface">
           <Image
             src={project.image_path}
             alt={project.title}
@@ -46,17 +49,22 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           />
         </div>
 
-        <h1 className="text-4xl font-bold text-gradient mb-4">{project.title}</h1>
-        <p className="text-theme-secondary text-lg mb-8 leading-relaxed">{project.description}</p>
+        <p className="section-label mb-2">Projeto</p>
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-gradient mb-4 leading-tight">
+          {project.title}
+        </h1>
+        <p className="text-theme-secondary text-base sm:text-lg mb-8 leading-relaxed whitespace-pre-line">
+          {project.description}
+        </p>
 
-        <div className="flex flex-wrap gap-4">
-          <Button asChild>
+        <div className="flex flex-col xs:flex-row flex-wrap gap-3">
+          <Button asChild className="min-h-11">
             <a href={project.github_url} target="_blank" rel="noopener noreferrer">
               Ver no GitHub
             </a>
           </Button>
           {project.website_url && (
-            <Button asChild variant="secondary">
+            <Button asChild variant="secondary" className="min-h-11">
               <a href={project.website_url} target="_blank" rel="noopener noreferrer">
                 Site do projeto
               </a>

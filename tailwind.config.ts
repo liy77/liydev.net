@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-body)', 'ui-sans-serif', 'sans-serif'],
+        display: ['var(--font-display)', 'ui-sans-serif', 'sans-serif'],
+      },
       colors: {
         glass: {
           100: 'rgba(255,255,255,0.05)',
@@ -25,9 +29,13 @@ const config: Config = {
       backdropBlur: {
         xs: '2px',
       },
+      screens: {
+        xs: '390px',
+      },
       animation: {
-        'fade-in': 'fadeIn 0.5s ease-out',
-        'slide-up': 'slideUp 0.5s ease-out',
+        'fade-in': 'fadeIn 0.55s ease-out both',
+        'slide-up': 'slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'reveal': 'reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
         fadeIn: {
@@ -35,8 +43,12 @@ const config: Config = {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '0%': { opacity: '0', transform: 'translateY(22px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        reveal: {
+          '0%': { opacity: '0', transform: 'translateY(28px) scale(0.985)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
       },
     },

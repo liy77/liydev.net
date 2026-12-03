@@ -34,14 +34,14 @@ export default function AnimatedBackground() {
 
     const root = document.documentElement
     const themeColors = {
-      '--canvas-start': '#0a0a0f',
-      '--canvas-mid': '#1a1a2e',
-      '--canvas-end': '#0f0f1a',
-      '--particle-color': 'rgba(255, 255, 255, 0.4)',
-      '--particle-line': 'rgba(255, 255, 255, 0.05)',
-      '--blob-blue': 'rgba(56, 189, 248, 0.12)',
-      '--blob-purple': 'rgba(168, 85, 247, 0.1)',
-      '--blob-pink': 'rgba(236, 72, 153, 0.08)',
+      '--canvas-start': '#0a1214',
+      '--canvas-mid': '#121c22',
+      '--canvas-end': '#0e171b',
+      '--particle-color': 'rgba(148, 220, 210, 0.35)',
+      '--particle-line': 'rgba(148, 220, 210, 0.06)',
+      '--blob-blue': 'rgba(13, 148, 136, 0.14)',
+      '--blob-purple': 'rgba(2, 132, 199, 0.1)',
+      '--blob-pink': 'rgba(217, 119, 6, 0.07)',
     }
     const getVar = (name: keyof typeof themeColors) => {
       const value = getComputedStyle(root).getPropertyValue(name).trim()
@@ -140,8 +140,8 @@ export default function AnimatedBackground() {
         const mx = mouseRef.current.x
         const my = mouseRef.current.y
         const spotlight = ctx.createRadialGradient(mx, my, 0, mx, my, 450)
-        spotlight.addColorStop(0, 'rgba(56, 189, 248, 0.08)')
-        spotlight.addColorStop(0.4, 'rgba(168, 85, 247, 0.04)')
+        spotlight.addColorStop(0, 'rgba(13, 148, 136, 0.09)')
+        spotlight.addColorStop(0.4, 'rgba(2, 132, 199, 0.04)')
         spotlight.addColorStop(1, 'rgba(0, 0, 0, 0)')
         ctx.fillStyle = spotlight
         ctx.fillRect(0, 0, width, height)
