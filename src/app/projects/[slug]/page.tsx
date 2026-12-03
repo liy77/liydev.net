@@ -2,19 +2,34 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getAllProjects, getProjectBySlug } from '@/lib/projects'
 import Button from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
+import { getVercelPublicProjects } from '@/lib/publicCatalog'
+import type { Project } from '@/types'
 
 export const dynamic = 'force-dynamic'
 
+async function loadProjects(): Promise<Project[]> {
+  if (process.env.VERCEL === '1') return getVercelPublicProjects()
+  const { getAllProjects } = await import('@/lib/projects')
+  return getAllProjects()
+}
+
+async function loadProject(slug: string): Promise<Project | undefined> {
+  if (process.env.VERCEL === '1') {
+    return getVercelPublicProjects().find((project) => project.slug === slug)
+  }
+  const { getProjectBySlug } = await import('@/lib/projects')
+  return getProjectBySlug(slug)
+}
+
 export async function generateStaticParams() {
-  const projects = getAllProjects()
+  const projects = await loadProjects()
   return projects.map((project) => ({ slug: project.slug }))
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const project = getProjectBySlug(params.slug)
+  const project = await loadProject(params.slug)
   if (!project) {
     return { title: 'Projeto não encontrado' }
   }
@@ -24,8 +39,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = getProjectBySlug(params.slug)
+export default async function ProjectPage({ params }: { params: { slug: string } }) {
+  const project = await loadProject(params.slug)
   if (!project) notFound()
 
   return (
